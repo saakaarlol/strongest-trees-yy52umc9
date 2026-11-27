@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World's Strongest Trees</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #071b13;
+    color: white;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #09251a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #8be28b;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #8be28b;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background:
+    linear-gradient(rgba(0,20,10,.65), rgba(0,20,10,.8)),
+    url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #8be28b;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #4caf50;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #8be28b;
+    color: #071b13;
+    transform: translateY(-4px);
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 45px 10%;
+    text-align: center;
+    background: #0d3020;
+}
+
+.stat h2 {
+    font-size: 35px;
+    color: #8be28b;
+}
+
+.stat p {
+    color: #ccc;
+}
+
+/* SECTION */
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    color: #8be28b;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #bbb;
+}
+
+/* SEARCH */
+
+.search-box {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.search-box input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px 20px;
+    border-radius: 30px;
+    border: 1px solid #4caf50;
+    background: #102d20;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    padding: 10px 22px;
+    background: #153c28;
+    color: white;
+    border: 1px solid #4caf50;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filters button:hover,
+.filters button.active {
+    background: #4caf50;
+}
+
+/* TREE CARDS */
+
+.tree-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.tree-card {
+    background: #102d20;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+    border: 1px solid #245638;
+}
+
+.tree-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px #0008;
+}
+
+.tree-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: #8be28b;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #ccc;
+}
+
+.tag {
+    display: inline-block;
+    background: #285b38;
+    color: #b6f5b6;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #bbb;
+    grid-column: 1 / -1;
+    padding: 30px;
+}
+
+/* FACTS */
+
+.facts {
+    background: #0d3020;
+}
+
+.fact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.fact {
+    background: #143b28;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.fact h3 {
+    color: #8be28b;
+    margin-bottom: 12px;
+}
+
+.fact p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #04130c;
+    padding: 35px 15px;
+    color: #aaa;
+}
+
+footer span {
+    color: #8be28b;
+}
+
+/* MOBILE */
+
+@media(max-width: 700px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">🌳 TREE WORLD</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trees">Strongest Trees</a></li>
+        <li><a href="#facts">Facts</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="hero-content">
+        <h1>THE POWER OF <span>NATURE</span></h1>
+
+        <p>
+            Discover the world's strongest, toughest and most
+            extraordinary trees. Explore the giants that survive
+            storms, droughts, harsh climates and thousands of years.
+        </p>
+
+        <a href="#trees" class="btn">Explore The Trees →</a>
+    </div>
+</header>
+
+<!-- STATS -->
+
+<div class="stats">
+    <div class="stat">
+        <h2>80m+</h2>
+        <p>Possible heights of giant redwoods</p>
+    </div>
+
+    <div class="stat">
+        <h2>4,800+</h2>
+        <p>Approximate age of ancient bristlecone pines</p>
+    </div>
+
+    <div class="stat">
+        <h2>1,000+</h2>
+        <p>Years lived by many ancient tree species</p>
+    </div>
+</div>
+
+<!-- TREES -->
+
+<section id="trees">
+
+    <div class="section-title">
+        <h2>🌲 World's Strongest Trees</h2>
+        <p>Meet nature's most incredible survivors.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="🔍 Search for a tree...">
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterTrees('all',this)">All Trees</button>
+        <button onclick="filterTrees('giant',this)">Giant Trees</button>
+        <button onclick="filterTrees('ancient',this)">Ancient Trees</button>
+        <button onclick="filterTrees('resilient',this)">Resilient Trees</button>
+    </div>
+
+    <div class="tree-container" id="treeContainer">
+
+        <div class="tree-card" data-category="giant">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Giant redwood forest">
+            <div class="card-content">
+                <span class="tag">GIANT TREE</span>
+                <h3>Coast Redwood</h3>
+                <p>
+                    Native to California, USA. Coast redwoods are
+                    the tallest trees on Earth, reaching heights
+                    of more than 110 meters.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="giant">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="Giant forest">
+            <div class="card-content">
+                <span class="tag">MASSIVE TREE</span>
+                <h3>Giant Sequoia</h3>
+                <p>
+                    Famous for enormous trunks and incredible
+                    lifespans. These trees can survive fire
+                    thanks to their thick, protective bark.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="ancient resilient">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Ancient forest">
+            <div class="card-content">
+                <span class="tag">ANCIENT TREE</span>
+                <h3>Bristlecone Pine</h3>
+                <p>
+                    One of the oldest living tree species.
+                    Some individual Great Basin bristlecone
+                    pines are over 4,800 years old.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="resilient">
+            <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=700" alt="Baobab-like tree landscape">
+            <div class="card-content">
+                <span class="tag">RESILIENT TREE</span>
+                <h3>Baobab</h3>
+                <p>
+                    Known as the Tree of Life. Its enormous
+                    trunk stores water, helping it survive
+                    long periods of drought.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="resilient giant">
+            <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=700" alt="Cedar tree">
+            <div class="card-content">
+                <span class="tag">STRONG WOOD</span>
+                <h3>Cedar</h3>
+                <p>
+                    Cedar trees are famous for their durable,
+                    aromatic and naturally decay-resistant wood.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="resilient">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700" alt="Oak forest">
+            <div class="card-content">
+                <span class="tag">STRONG WOOD</span>
+                <h3>Oak</h3>
+                <p>
+                    Oak trees have dense, strong wood and
+                    powerful root systems. They are important
+                    symbols of strength and endurance.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="ancient resilient">
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700" alt="Yew tree">
+            <div class="card-content">
+                <span class="tag">ANCIENT TREE</span>
+                <h3>Yew</h3>
+                <p>
+                    Some yew trees have survived for thousands
+                    of years. They are known for their remarkable
+                    ability to regenerate.
+                </p>
+            </div>
+        </div>
+
+        <div class="tree-card" data-category="resilient">
+            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Douglas fir forest">
+            <div class="card-content">
+                <span class="tag">GIANT TREE</span>
+                <h3>Douglas Fir</h3>
+                <p>
+                    A towering North American conifer with
+                    strong timber and impressive height.
+                    Some specimens exceed 90 meters.
+                </p>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            No trees found. Try another search!
+        </div>
+
+    </div>
+</section>
+
+<!-- FACTS -->
+
+<section class="facts" id="facts">
+
+    <div class="section-title">
+        <h2>🌿 Amazing Tree Facts</h2>
+        <p>Nature is more powerful than we imagine.</p>
+    </div>
+
+    <div class="fact-container">
+
+        <div class="fact">
+            <h3>🔥 Fire Survivors</h3>
+            <p>
+                Giant sequoias have thick bark that helps
+                protect them from many forest fires.
+            </p>
+        </div>
+
+        <div class="fact">
+            <h3>💧 Water Storage</h3>
+            <p>
+                Baobab trunks can store large amounts
+                of water during dry seasons.
+            </p>
+        </div>
+
+        <div class="fact">
+            <h3>⏳ Living History</h3>
+            <p>
+                Some bristlecone pines were already ancient
+                when many great civilizations began.
+            </p>
+        </div>
+
+        <div class="fact">
+            <h3>🌍 Clean Air</h3>
+            <p>
+                Trees absorb carbon dioxide and release
+                oxygen through photosynthesis.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>🌳 TREE WORLD</h2>
+    <p>Protect Nature. Protect Our Future.</p>
+    <br>
+    <p>© 2026 World's Strongest Trees | Made with 💚</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".tree-card");
+const noResults = document.getElementById("noResults");
+
+let currentFilter = "all";
+
+function filterTrees(category, button) {
+    currentFilter = category;
+
+    document.querySelectorAll(".filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    showTrees();
+}
+
+function showTrees() {
+    const value = search.value.toLowerCase();
+    let count = 0;
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const categories = card.dataset.category;
+
+        const matchesSearch = text.includes(value);
+        const matchesFilter =
+            currentFilter === "all" ||
+            categories.split(" ").includes(currentFilter);
+
+        if (matchesSearch && matchesFilter) {
+            card.style.display = "block";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noResults.style.display = count === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", showTrees);
+
+</script>
+
+</body>
+</html>
+
